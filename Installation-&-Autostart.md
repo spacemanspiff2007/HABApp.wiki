@@ -45,7 +45,8 @@ After=network-online.target
 
 [Service]
 Type=simple
-User=%i
+User=openhab
+Group=openhab
 ExecStart=/opt/habapp/bin/habapp -c PATH_TO_CONFIGURATION_FOLDER
 
 [Install]
