@@ -37,7 +37,13 @@ PATH_TO_CONFIGURATION_FOLDER
 habapp -c PATH_TO_CONFIGURATION_FOLDER
 ```
 
-8. Autostart
+# Autostart
+To automatically start HABApp after a reboot call
+```
+nano /etc/systemd/system/habapp.service
+```
+
+cand copy paste the following contents. If the user which is running openhab is not "openhab" replace accordingly.
 ```
 [Unit]
 Description=HABApp
@@ -51,4 +57,16 @@ ExecStart=/opt/habapp/bin/habapp -c PATH_TO_CONFIGURATION_FOLDER
 
 [Install]
 WantedBy=multi-user.target
+```
+Press Ctrl + x to save.
+
+Now execute the following commands to enable autostart
+```
+sudo systemctl --system daemon-reload
+sudo systemctl enable habapp.service
+```
+It is now possible to start and check the status of HABApp with
+```
+sudo systemctl start habapp.service
+sudo systemctl status habapp.service
 ```
