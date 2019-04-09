@@ -23,7 +23,7 @@ source bin/activate
 ```
 5. Upgrade pip
 ```
-python3 -m pip install habapp
+python3 -m pip install --upgrade pip
 ```
 
 6. Install HABApp
